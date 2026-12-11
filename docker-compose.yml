@@ -1,0 +1,14 @@
+# Lưu ý: KHÔNG có service DB ở đây — database là Neon hosted (Postgres),
+# kết nối qua DATABASE_URL trong file .env (đã được .gitignore bỏ qua).
+services:
+  medusa:
+    image: node:20-alpine
+    working_dir: /app
+    env_file:
+      - .env
+    volumes:
+      - .:/app
+    ports:
+      - "9000:9000"
+    command: sh -c "corepack enable && yarn install && yarn build && yarn serve"
+    restart: unless-stopped

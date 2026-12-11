@@ -1,0 +1,1 @@
+bạn cho tôi lệnh để mở lại session chat này khi tôi exit
